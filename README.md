@@ -1,120 +1,92 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# Ecommerce Wishlist (React Native)
 
-# Getting Started
+Route E-Commerce mobile application built with **React Native `0.89.1`** (New Architecture + Hermes, TypeScript `6.0`), focused on **Android**.
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
-
-## Step 1: Start Metro
-
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
-
-To start the Metro dev server, run the following command from the root of your React Native project:
-
-```sh
-# Using npm
-npm start
-
-# OR using Yarn
-yarn start
-```
-
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
-yarn android
-```
-
-### iOS
-
-New apps use Swift Package Manager (SPM) for iOS dependencies. `init` sets this up for you, so you do not need CocoaPods or `pod install`.
-
-```sh
-# Using npm
-npm run ios
-
-# OR using Yarn
-yarn ios
-```
-
-When you add or remove a native library, the next iOS build picks up the change. To refresh the Swift Package Manager setup by hand, run:
-
-```sh
-npx react-native spm update
-```
-
-If `init` printed a warning that the Swift Package Manager setup failed, run this command in the project folder, then try again:
-
-```sh
-npx react-native spm add --deintegrate
-```
-
-#### Using CocoaPods instead
-
-To create a new app with CocoaPods, add `--skip-spm` to the `init` command:
-
-```sh
-npx @react-native-community/cli@latest init MyApp --skip-spm
-```
-
-To switch an existing app from Swift Package Manager to CocoaPods, run:
-
-```sh
-npx react-native spm deinit
-bundle install
-cd ios && bundle exec pod install
-```
-
-With CocoaPods, run `bundle exec pod install` again each time you update your native dependencies. For more information, see the [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
-
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
-
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
-
-## Step 3: Modify your app
-
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-## Video Demo🎥
-
+## Video Demo 🎥
 
 https://github.com/user-attachments/assets/db70e0e1-b610-43df-870f-22a927c6c78a
 
+---
 
+## Features
 
-### Now what?
+- **Authentication:** `LoginScreen` and `RegistrationScreen` with token persistence via `AsyncStorage` and automatic `401` redirect to login.
+- **Home (`HomeTab`):** Promo banner carousel, 2-row circular categories section, horizontal product carousels, `DefaultErrorView` retry, and live **Wishlist** heart sync (`GET` / `POST` / `DELETE /api/v1/wishlist`).
+- **Categories (`CategoriesTab`):** Split-pane category rail with hero banner and 3-column subcategory grid.
+- **Catalog:** `ProductListScreen` (paginated 2-column grid with search) and `ProductDetailsScreen` (image carousel, quantity stepper, sticky add-to-cart bar).
+- **Wishlist (`FavoriteTab`):** Horizontal `WishlistItemCard` list (`120 × 114` thumbnail), optimistic heart removal with rollback, per-item **Add to Cart** wired to Redux `CartSlice`, live header cart badge, pull-to-refresh, shimmer loading, empty state, and error recovery.
+- **Profile / Account (`ProfileTab`):** Blue `Route` logo header, user greeting, editable outlined fields (Full Name, Email, Mobile Number), masked Password with **Change Password** modal, read-only primary address, and **Sign Out** confirmation modal that clears session & cart state.
+- **Order / Cart State:** Redux Toolkit `CartSlice` (`fetchCart`, `addToCart`, `updateCartItem`, `removeFromCart`, `clearCart`) with optimistic updates and race-condition-safe rollback.
 
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
+---
 
-# Troubleshooting
+## Tech Stack
 
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
+- **Framework:** React Native `0.89.1`, React `19.3.0`, TypeScript `6.0.3`
+- **Navigation:** React Navigation v7 (Native Stack + Bottom Tabs)
+- **State:** Redux Toolkit + React Redux
+- **Networking:** Axios (`https://ecommerce.routemisr.com`, custom `token` header interceptor)
+- **UI & Media:** `react-native-vector-icons` (`Ionicons`), `react-native-reanimated`, `react-native-reanimated-carousel`, `react-native-gesture-handler`, `react-native-snackbar`
+- **Testing:** Jest
 
-# Learn More
+---
 
-To learn more about React Native, take a look at the following resources:
+## Project Structure
 
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+```text
+lib/
+├── core/
+│   ├── components/      # AppButton, AppImage, AppTextField, RouteSearchHeader, StackAppBar, shimmers, defaults
+│   ├── constants/       # AppAssets
+│   ├── local/           # LocalStorage (AsyncStorage wrapper)
+│   ├── navigation/      # NavigationTypes, navigationRef
+│   ├── network/         # ApiClient, ErrorParser
+│   ├── store/           # StoreConfig (Redux Toolkit)
+│   ├── theme/           # AppColors, AppTypography, AppSpacing, AppRadii, AppShadows, AppIconSizes, AppMotion
+│   ├── types/           # AppError
+│   └── utils/           # AppFormatters, Toaster, translations
+└── features/
+    ├── auth/            # LoginScreen, RegistrationScreen, AuthApiClient, models, components
+    ├── commerce/        # HomeTab, CategoriesTab, FavoriteTab, ProfileTab, ProductListScreen, ProductDetailsScreen
+    └── order/           # CartSlice, CartItem, CartResponse
+docs/                    # Architecture docs, RFCs (RFC-001, RFC-002), and walkthroughs
+__tests__/               # Unit & component tests
+```
+
+---
+
+## Getting Started (Android)
+
+### Prerequisites
+- Node.js `>= 22.11.0`
+- Android Studio, Android SDK, and a running emulator or device
+
+### Run Locally
+
+```sh
+# 1. Install dependencies
+npm install --legacy-peer-deps
+
+# 2. Start Metro bundler
+npm start
+
+# 3. Build and run on Android (in a second terminal)
+npm run android
+```
+
+> `android/gradle.properties` targets `arm64-v8a,x86_64` to avoid the Windows 260-character path limit on `armeabi-v7a`.
+
+### Checks
+
+```sh
+npx tsc --noEmit
+npm test
+```
+
+---
+
+## Documentation
+
+- [docs/README.md](./docs/README.md) — Documentation index
+- [docs/rfc/wishlist-standalone/RFC.md](./docs/rfc/wishlist-standalone/RFC.md) — `RFC-001` Wishlist
+- [docs/rfc/profile-tab/RFC.md](./docs/rfc/profile-tab/RFC.md) — `RFC-002` Profile Tab
